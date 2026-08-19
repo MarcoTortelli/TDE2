@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathGame.MainPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Label Text="Desafio Matemático" FontSize="32" HorizontalOptions="Center" VerticalOptions="Start" TextColor="{StaticResource MinhaCor}"/>
+
+            <Image Source="mathlogo.png" Aspect="Center" HorizontalOptions="Center" VerticalOptions="Center"/>
+            
+            <Label Text="Resolva o problema abaixo: " FontSize="18" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Label x:Name="lb1" Style="{StaticResource MinhaLabel}" Text="5"/>
+                <Label x:Name="lb2" Style="{StaticResource MinhaLabel}" Text="*"/>
+                <Label x:Name="lb3" Style="{StaticResource MinhaLabel}" Text="4"/>
+            </HorizontalStackLayout>
+
+            <Entry x:Name="txR" Placeholder="Digite a resposta aqui" Keyboard="Numeric"/>
+
+            <Button x:Name="btOK" Text="Validar Resposta" Clicked="btOK_Clicked"/>
+            
+            <Image x:Name="imR" Source="question.png" Aspect="Center" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                <Label x:Name="lbAcertou" FontSize="30" Text="Acertos: 0 "/>
+                <Label x:Name="lbErrou" FontSize="30" Text="Erros: 0"/>
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
