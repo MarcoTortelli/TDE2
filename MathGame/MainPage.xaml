@@ -2,32 +2,168 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MathGame.MainPage">
+
     <ScrollView>
-        <VerticalStackLayout Padding="30,0" Spacing="25">
-            <Label Text="Desafio Matemático" FontSize="32" HorizontalOptions="Center" VerticalOptions="Start" TextColor="{StaticResource MinhaCor}"/>
+        <VerticalStackLayout Padding="30" Spacing="18">
 
-            <Image Source="mathlogo.png" Aspect="Center" HorizontalOptions="Center" VerticalOptions="Center"/>
-            
-            <Label Text="Resolva o problema abaixo: " FontSize="18" HorizontalOptions="Center" VerticalOptions="Center"/>
+            <Label
+                Text="Desafio Matemático"
+                FontSize="32"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="{StaticResource MinhaCor}" />
 
-            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
-                <Label x:Name="lb1" Style="{StaticResource MinhaLabel}" Text="5"/>
-                <Label x:Name="lb2" Style="{StaticResource MinhaLabel}" Text="*"/>
-                <Label x:Name="lb3" Style="{StaticResource MinhaLabel}" Text="4"/>
+            <Image
+                Source="mathlogo.png"
+                HeightRequest="120"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Selecione a dificuldade:"
+                FontSize="18"
+                HorizontalOptions="Center" />
+
+            <Picker
+                x:Name="pkDificuldade"
+                Title="Escolha uma dificuldade"
+                SelectedIndexChanged="pkDificuldade_SelectedIndexChanged">
+
+                <Picker.Items>
+                    <x:String>Fácil (1-10)</x:String>
+                    <x:String>Médio (1-50)</x:String>
+                    <x:String>Difícil (1-100)</x:String>
+                </Picker.Items>
+
+            </Picker>
+
+            <Label
+                x:Name="lbProgresso"
+                Text="Questão 1 de 10"
+                FontSize="18"
+                HorizontalOptions="Center" />
+
+            <ProgressBar
+                x:Name="progressQuestao"
+                Progress="0"
+                ProgressColor="Green"
+                HeightRequest="10" />
+
+            <Label
+                x:Name="lbTimer"
+                Text="Tempo: 10s"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="Green" />
+
+            <ProgressBar
+                x:Name="progressTimer"
+                Progress="1"
+                ProgressColor="Green"
+                HeightRequest="10" />
+
+            <Label
+                Text="Resolva o problema abaixo:"
+                FontSize="18"
+                HorizontalOptions="Center" />
+
+            <HorizontalStackLayout
+                Spacing="12"
+                HorizontalOptions="Center">
+
+                <Label
+                    x:Name="lb1"
+                    Style="{StaticResource MinhaLabel}"
+                    Text="5" />
+
+                <Label
+                    x:Name="lb2"
+                    Style="{StaticResource MinhaLabel}"
+                    Text="×" />
+
+                <Label
+                    x:Name="lb3"
+                    Style="{StaticResource MinhaLabel}"
+                    Text="4" />
+
             </HorizontalStackLayout>
 
-            <Entry x:Name="txR" Placeholder="Digite a resposta aqui" Keyboard="Numeric"/>
+            <Entry
+                x:Name="txR"
+                Placeholder="Digite a resposta aqui"
+                Keyboard="Numeric"
+                HorizontalTextAlignment="Center"
+                FontSize="22" />
 
-            <Button x:Name="btOK" Text="Validar Resposta" Clicked="btOK_Clicked"/>
-            
-            <Image x:Name="imR" Source="question.png" Aspect="Center" HorizontalOptions="Center" VerticalOptions="Center"/>
+            <Button
+                x:Name="btOK"
+                Text="Validar Resposta"
+                FontSize="18"
+                Clicked="btOK_Clicked" />
 
-            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
-                <Label x:Name="lbAcertou" FontSize="30" Text="Acertos: 0 "/>
-                <Label x:Name="lbErrou" FontSize="30" Text="Erros: 0"/>
+            <Image
+                x:Name="imR"
+                Source="question.png"
+                HeightRequest="90"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="lbFeedback"
+                FontSize="18"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="lbPontos"
+                Text="Pontos: 0"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <HorizontalStackLayout
+                Spacing="30"
+                HorizontalOptions="Center">
+
+                <Label
+                    x:Name="lbAcertou"
+                    FontSize="22"
+                    Text="Acertos: 0"
+                    TextColor="Green" />
+
+                <Label
+                    x:Name="lbErrou"
+                    FontSize="22"
+                    Text="Erros: 0"
+                    TextColor="Red" />
 
             </HorizontalStackLayout>
+
+            <VerticalStackLayout
+                x:Name="layoutFinal"
+                IsVisible="False"
+                Spacing="10">
+
+                <Label
+                    Text="FIM DE JOGO!"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center" />
+
+                <Label
+                    x:Name="lbResultadoFinal"
+                    FontSize="20"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center" />
+
+                <Button
+                    Text="Jogar Novamente"
+                    Clicked="btNovoJogo_Clicked" />
+
+            </VerticalStackLayout>
 
         </VerticalStackLayout>
     </ScrollView>
+
 </ContentPage>
